@@ -16,6 +16,8 @@ Ken Robbins, President, Go2 Software
 This is the online version of my Benchtalk 2026 poster. Questions? Email me at
 [ken@go2.software](mailto:ken@go2.software).
 
+Kenfigure also received a [Changemaker Innovation Award](https://www.benchling.com/blog/meet-the-2026-benchtalk-boston-changemakers) at Benchtalk Boston 2026.
+
 ## Problem
 
 In vivo studies vary widely in experiment design, dosing regimens, in-life activities, sample

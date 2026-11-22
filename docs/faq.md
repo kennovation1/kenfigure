@@ -146,7 +146,7 @@ Yes — two flavors.
 
 **Kenfigure Pro consulting:** best practices for Kenfigure Pro, Git-based configuration management workflows, and establishing high-quality change management discipline in Benchling.
 
-**Benchling platform consulting:** Ken Robbins of Go2 Software brings deep Benchling platform expertise to engagements of every scale — from leading full digital transformation initiatives and building out new scientific use cases, to targeted work such as data model design or refactoring, platform assessments, schema audits, and creating configuration or data clones of production environments. Learn more at [go2.software](https://go2.software) or [contact us](mailto:info@go2.software).
+**Benchling platform consulting:** Ken Robbins of Go2 Software, a three-time Benchling Changemaker award winner, brings deep Benchling platform expertise to engagements of every scale — from leading full digital transformation initiatives and building out new scientific use cases, to targeted work such as data model design or refactoring, platform assessments, schema audits, and creating configuration or data clones of production environments. Learn more at [go2.software](https://go2.software) or [contact us](mailto:info@go2.software).
 
 ---
 
