@@ -219,7 +219,7 @@ Enabling Biologics creates five dropdowns: Chain type, Domain type, Light chain 
 Sub-element type and Species. Bring them into your Kenfigure files like any other dropdown.
 
 - Only Species may be renamed. The other four must keep Benchling's names.
-- Benchling adds options to these dropdowns over time, and a tenant enabled later may have more.
-  Configuration Migration refuses a component schema whose dropdown in the import file lacks any
-  of the destination tenant's options. Take these dropdowns from the destination tenant, not
-  from the tenant where the configuration was designed.
+- Benchling adds options to these dropdowns over time, so a copy taken when Biologics was
+  enabled goes stale. Configuration Migration refuses a component schema whose dropdown in the
+  import file lacks any of the destination tenant's options. Re-export these dropdowns from the
+  destination tenant before an import.
