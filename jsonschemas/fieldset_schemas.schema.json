@@ -31,9 +31,9 @@
         "type": "string"
       },
       "Entity type": {
-        "description": "Must match one of the Benchling-defined types. May be 'None' to enable attaching to any type of entity schema.",
+        "description": "Must match one of the Benchling-defined types. May be 'None' to enable attaching to any type of entity schema. Protein (Benchling Biologics) is the fieldset that every Protein entity schema, one per protein format, implements.",
         "type": "string",
-        "enum": ["None", "Custom Entity", "Entry", "DNA Sequence", "DNA Oligo", "RNA Oligo", "RNA Sequence", "AA Sequence", "Molecule", "Mixture"]
+        "enum": ["None", "Custom Entity", "Entry", "DNA Sequence", "DNA Oligo", "RNA Oligo", "RNA Sequence", "AA Sequence", "Molecule", "Mixture", "Protein"]
       },
       "Category": {
         "description": "If true (default), this fieldset will appear as a navigation category for end users, and an option for field definitions.",
@@ -98,7 +98,7 @@
         "$comment": "TODO: Need to define this better. How handle pre-defiend values like separator, lot, etc."
       },
       "Constraint": {
-        "description": "List of fields to define constraint. Maybe empty. May contain special built-in field descriptions. If specified, will override the constraint for all attached entity schemas.",
+        "description": "List of fields to define constraint. Maybe empty. May contain special built-in field descriptions. If specified, will override the constraint for all attached entity schemas. 'Protein structure' (Entity type Protein only) makes a protein unique by the combination of all its chains and domains.",
         "type": "array",
         "minItems": 0,
         "uniqueItems": true,
@@ -110,7 +110,8 @@
                 "Bases (ignore case)",
                 "Canonical SMILES",
                 "Amino acids (exact match)",
-                "Amino acids (ignore case)"
+                "Amino acids (ignore case)",
+                "Protein structure"
               ]
             },
             {
@@ -173,7 +174,8 @@
                 "Inventory",
                 "Translation",
                 "ft_assay_run_link",
-                "ft_assay_request_link"
+                "ft_assay_request_link",
+                "AA part"
               ]
             },
             "Definition": {

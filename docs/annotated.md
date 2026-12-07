@@ -239,9 +239,10 @@ Entity_schemas:
   Description: A lipid concept entity used in formulating LNPs
   Entity type: Molecule  # The same entity types as seen in the Benchling UI: Custom Entity,
     # DNA Sequence, DNA Oligo, RNA Oligo, RNA Sequence, AA Sequence, Molecule, Entry, Mixture,
-    # Equipment. Equipment is available only on tenants with the Bioprocess module; Benchling
+    # Equipment, Protein. Equipment is available only on tenants with the Bioprocess module; Benchling
     # requires it to have the fields "Serial number" (Text, required), "Model" (Entity,
-    # required), and "Calibration due date" (Datetime).
+    # required), and "Calibration due date" (Datetime). Protein is available only on tenants with
+    # Benchling Biologics; see "Benchling Biologics (Protein)" below.
   Prefix: LIP  # Same as Benchling UI
   System name: lipid  # Formerly known as "Warehouse name". Must confirm to PostgreSQL naming standards.
   Naming options:  # At least one list item must be specified. The options may be provided as short
@@ -271,6 +272,8 @@ Entity_schemas:
     # be automated. 
   Fieldsets:  # A list of fieldsets that the schema implements. Omit or set to [] if not applicable.
   - LNP Component
+  # Protein component type: AA Chain  # Benchling Biologics only. Makes an AA Sequence or Custom Entity
+    # schema a protein component. See "Benchling Biologics (Protein)" below.
   Fields:  # The list of fields on the schema. Use [] if there are no fields
   - Name: MW (g/mol)
     Description: Fields can have descriptions too
@@ -384,11 +387,13 @@ Tool tip: Reference to an existing registered Lipid entity
 System name: lipid  # Field PostgreSQL-compatible system (Warehouse) name
 Type: Entity  # May be any of the following types:
  # Date, Datetime, Decimal, Integer, Long text, Dropdown, Text, Attachment, Entry, Entity, Category, Part,
- # Inventory, Transcription, Translation, Boolean, ft_assay_run_link, Batch.
+ # Inventory, Transcription, Translation, Boolean, ft_assay_run_link, Batch, AA part (Benchling Biologics).
  # (The ft_ types will have new names in the future.)
 Definition: Lipid  # Name of a Benchling object applicable to the Type. Omit if not applicable for the Type.
   # May also be one of the "generic" entities:
   # Any entity, Custom entity, AA sequence, DNA sequence, Molecule, Mixture, Any inventory
+  # Benchling Biologics: "Protein component: <component type>" links to every schema of that
+  # protein component type, e.g. "Protein component: AA Domain".
 Required: true  # or false
 Multi-select: true  # or false
 Parent-link: true  # or false
@@ -429,6 +434,13 @@ Computed:
 ```
 
 Omit `Schema` when the field is defined on the fieldset itself, which is the common case.
+
+### Benchling Biologics (Protein)
+Benchling Biologics adds protein component schemas (chains, domains, sub-elements, variable pairs,
+antigens), a Protein fieldset, and one Protein entity schema per protein format. Kenfigure
+describes them with `Entity type: Protein`, `Protein component type`, `Protein format`, the field
+Type `AA part`, and the `Protein structure` fieldset constraint. See
+[Benchling Biologics (Protein)](./annotated_protein.md) for annotated examples.
 
 ### Entity schema validation rules
 `Validation rules` is an optional schema-level list of Benchling's **advanced validation
@@ -502,10 +514,11 @@ Fieldset_schemas:
   Description: A generic fieldset that in intended to be applied batch entities
     that might be used as test samples.
   Entity type: None  # "None" or one of: Custom Entity, Entry, DNA Sequence, DNA Oligo,
-    # RNA Oligo, RNA Sequence, AA Sequence, Molecule, Mixture
+    # RNA Oligo, RNA Sequence, AA Sequence, Molecule, Mixture, Protein (Benchling Biologics; see
+    # "Benchling Biologics (Protein)" under Entity schemas)
   System name: test_substance
   Prefix: TS
-  Constraint: []
+  Constraint: []  # Protein fieldsets may use the special name "Protein structure".
   Category: true  # Always true for now
   Naming options: []
   Name template: []

@@ -36,9 +36,9 @@
         "type": "string"
       },
       "Entity type": {
-        "description": "Must match one of the Benchling-defined types. Equipment is available only on tenants with the Bioprocess module.",
+        "description": "Must match one of the Benchling-defined types. Equipment is available only on tenants with the Bioprocess module. Protein is available only on tenants with Benchling Biologics: it is a protein entity schema for one protein format (see 'Protein format').",
         "type": "string",
-        "enum": ["Custom Entity", "DNA Sequence", "DNA Oligo", "RNA Oligo", "RNA Sequence", "AA Sequence", "Molecule", "Entry", "Mixture", "Equipment"]
+        "enum": ["Custom Entity", "DNA Sequence", "DNA Oligo", "RNA Oligo", "RNA Sequence", "AA Sequence", "Molecule", "Entry", "Mixture", "Equipment", "Protein"]
       },
       "Icon": {
         "description": "Icon for the schema. Matches benchling names without any translation.",
@@ -241,6 +241,48 @@
           "type": "string"
         }
       },
+      "Protein component type": {
+        "description": "Benchling Biologics only. Makes this schema a protein component of the given type, so protein formats can use it and fields can link to every schema of the type (see the field 'Definition'). AA Chain, AA Domain and AA Sub-element require Entity type 'AA Sequence'; Variable Pair and Antigen require 'Custom Entity'. Benchling adds the component type's own fields when the schema is created in the UI; keep them in Fields.",
+        "type": "string",
+        "enum": ["AA Chain", "AA Domain", "AA Sub-element", "Variable Pair", "Antigen"]
+      },
+      "Protein format": {
+        "description": "Benchling Biologics only, and only for Entity type 'Protein'. The protein format this schema registers, and the component schemas that each chain and domain of the format is registered with. Benchling generates a computed field for the format, each chain and each domain, and for targets; keep them in Fields.",
+        "type": "object",
+        "properties": {
+          "Built-in format": {
+            "description": "Benchling's ID for a built-in format, without the 'builtinabfmt_' prefix. For example IgGmono for a monospecific IgG.",
+            "type": "string"
+          },
+          "Chains": {
+            "description": "The component schema (or fieldset) for each chain of the format.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["Label"],
+              "properties": {
+                "Label": {"description": "Chain label, e.g. Heavy or Light.", "type": "string"},
+                "Schema": {"description": "Entity schema name of an AA Chain component schema.", "type": "string"},
+                "Fieldset": {"description": "Fieldset name, used instead of Schema when the chain can be any schema that implements a fieldset.", "type": "string"}
+              }
+            }
+          },
+          "Domains": {
+            "description": "The component schema (or fieldset) for each domain of the format, in the format's order.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["Domain type"],
+              "properties": {
+                "Domain type": {"description": "Benchling domain type token, e.g. VH, CH1, CL, or ELEMENT for an N-terminal, mid-chain or C-terminal element.", "type": "string"},
+                "Specificity": {"description": "Benchling's position and chain qualifier, e.g. (Heavy) or A(Light). Omitted when Benchling omits it.", "type": "string"},
+                "Schema": {"description": "Entity schema name of an AA Domain component schema.", "type": "string"},
+                "Fieldset": {"description": "Fieldset name, used instead of Schema when the domain can be any schema that implements a fieldset.", "type": "string"}
+              }
+            }
+          }
+        }
+      },
       "Fields": {
         "description": "Metadata fields",
         "type": "array",
@@ -308,11 +350,12 @@
                 "ft_assay_run_link",
                 "ft_assay_request_link",
                 "Batch",
-                "Transcription"
+                "Transcription",
+                "AA part"
               ]
             },
             "Definition": {
-              "description": "Name of target object if Type is one of the link types or Dropdown. For Part / Translation / Transcription (biointelligent links), Definition must be a concrete entity schema name (no Any … generics): Part targets same-modality DNA/RNA Sequence schemas; Translation targets an AA Sequence schema; Transcription targets an RNA Sequence schema.",
+              "description": "Name of target object if Type is one of the link types or Dropdown. For Part / Translation / Transcription (biointelligent links), Definition must be a concrete entity schema name (no Any … generics): Part targets same-modality DNA/RNA Sequence schemas; Translation targets an AA Sequence schema; Transcription targets an RNA Sequence schema. Benchling Biologics: 'Protein component: <component type>' (e.g. 'Protein component: AA Domain') links to every schema of that protein component type; use it with Type Entity or AA part.",
               "anyOf": [
                 {
                   "type": "string",
@@ -404,13 +447,37 @@
                         "identity_fn",
                         "aggregate_bioentity_link_unsorted_with_duplicates",
                         "aggregate_dropdown_unsorted_with_duplicates",
-                        "aggregate_text_unsorted_with_duplicates"
+                        "aggregate_text_unsorted_with_duplicates",
+                        "antibody_format",
+                        "antibody_chain",
+                        "antibody_domain",
+                        "protein_targets"
                       ]
                     },
                     {
                       "type": "string"
                     }
                   ]
+                },
+                "Schema": {
+                  "description": "Benchling Biologics formulas antibody_chain and antibody_domain: the component entity schema the chain or domain is registered with. Matches the schema in the parent schema's 'Protein format'.",
+                  "type": "string"
+                },
+                "Fieldset": {
+                  "description": "Benchling Biologics formulas antibody_chain and antibody_domain: used instead of Schema when the format links a fieldset.",
+                  "type": "string"
+                },
+                "Chain": {
+                  "description": "Benchling Biologics formula antibody_chain: the chain label, e.g. Heavy.",
+                  "type": "string"
+                },
+                "Domain type": {
+                  "description": "Benchling Biologics formula antibody_domain: the domain type token, e.g. VH or ELEMENT.",
+                  "type": "string"
+                },
+                "Specificity": {
+                  "description": "Benchling Biologics formula antibody_domain: the domain's position and chain qualifier, e.g. (Heavy). Omitted when Benchling omits it.",
+                  "type": "string"
                 },
                 "Path": {
                   "description": "List of entities to get to the final entity or field. TODO-Can this just be a list. Will type ever not be Field?",

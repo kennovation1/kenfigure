@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.23.0] - 2026-12-07
+
+- Support Benchling Biologics:
+  - Add `Protein` as an entity schema and fieldset `Entity type`. A Protein entity schema
+    registers one protein format; every Protein schema implements the Protein fieldset.
+  - Add `Protein component type` to entity schemas (`AA Chain`, `AA Domain`, `AA Sub-element` on
+    AA Sequence schemas; `Variable Pair`, `Antigen` on Custom Entity schemas).
+  - Add `Protein format` to Protein entity schemas: the built-in format and the component schema
+    for each chain and domain.
+  - Add field Type `AA part`, and the field Definition `Protein component: <component type>` for
+    a link to every schema of a protein component type.
+  - Add the `Protein structure` fieldset constraint.
+  - Add the computed field formulas `antibody_format`, `antibody_chain`, `antibody_domain` and
+    `protein_targets`, with `Schema`, `Fieldset`, `Chain`, `Domain type` and `Specificity`.
+
 ## [1.22.0] - 2026-11-10
 
 - Support Benchling's Bioprocess module: add `Process Development` as a study schema
