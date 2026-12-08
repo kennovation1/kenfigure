@@ -247,11 +247,19 @@
         "enum": ["AA Chain", "AA Domain", "AA Sub-element", "Variable Pair", "Antigen"]
       },
       "Protein format": {
-        "description": "Benchling Biologics only, and only for Entity type 'Protein'. The protein format this schema registers, and the component schemas that each chain and domain of the format is registered with. Benchling generates a computed field for the format, each chain and each domain, and for targets; keep them in Fields.",
+        "description": "Benchling Biologics only, and only for Entity type 'Protein'. The protein format this schema registers (exactly one of 'Built-in format' or 'Custom format'), and the component schemas that each chain and domain of the format is registered with. Benchling generates a computed field for the format, each chain and each domain, and for targets; keep them in Fields.",
         "type": "object",
+        "oneOf": [
+          {"required": ["Built-in format"]},
+          {"required": ["Custom format"]}
+        ],
         "properties": {
           "Built-in format": {
             "description": "Benchling's ID for a built-in format, without the 'builtinabfmt_' prefix. For example IgGmono for a monospecific IgG.",
+            "type": "string"
+          },
+          "Custom format": {
+            "description": "Name of a custom format in Protein_formats.",
             "type": "string"
           },
           "Chains": {

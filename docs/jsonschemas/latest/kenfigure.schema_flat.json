@@ -477,6 +477,43 @@
         }
       }
     },
+    "Protein_formats": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://kenfigure.com/jsonschemas/latest/protein_formats.schema.json",
+      "title": "Protein formats",
+      "description": "Benchling Biologics only. Custom protein formats. Benchling's built-in formats are not listed here; a Protein entity schema names one with 'Built-in format'.",
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "title": "Custom protein format",
+        "description": "A custom protein format, defined by its VERITAS string. Any number of Protein entity schemas may register the same format, each naming it with 'Custom format'. Benchling derives the chains, domains and drawing from the VERITAS string, and the structure cannot be changed once the format exists. Create a new format in Benchling and export it: the export provides the structure that Configuration Migration needs.",
+        "required": [
+          "Name",
+          "VERITAS",
+          "Structure (do not hand-edit)"
+        ],
+        "type": "object",
+        "properties": {
+          "Name": {
+            "description": "Format name, unique among the tenant's protein formats (built-in names included). Protein entity schemas refer to the format by this name. It may differ from the VERITAS string.",
+            "type": "string"
+          },
+          "VERITAS": {
+            "description": "The format's VERITAS string, e.g. 'VHH-Fc' or '[scFv]-scFv'. Benchling checks the syntax and keeps the string as written. Quote it in YAML when it starts with '[' (or any other character YAML treats specially).",
+            "type": "string"
+          },
+          "Structure (do not hand-edit)": {
+            "description": "The chains, domains, positions, variable pairs and drawing that Benchling derived from the VERITAS string, exactly as Benchling exports them. Configuration Migration needs them to import the format. Do not edit: copy from an export.",
+            "type": "object"
+          },
+          "Description": {
+            "description": "Documentation description for the format (not saved to Benchling).",
+            "type": "string"
+          }
+        }
+      }
+    },
     "Conversion_hints": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "$id": "https://kenfigure.com/jsonschemas/latest/conversion_hints.schema.json",
@@ -805,11 +842,27 @@
             ]
           },
           "Protein format": {
-            "description": "Benchling Biologics only, and only for Entity type 'Protein'. The protein format this schema registers, and the component schemas that each chain and domain of the format is registered with. Benchling generates a computed field for the format, each chain and each domain, and for targets; keep them in Fields.",
+            "description": "Benchling Biologics only, and only for Entity type 'Protein'. The protein format this schema registers (exactly one of 'Built-in format' or 'Custom format'), and the component schemas that each chain and domain of the format is registered with. Benchling generates a computed field for the format, each chain and each domain, and for targets; keep them in Fields.",
             "type": "object",
+            "oneOf": [
+              {
+                "required": [
+                  "Built-in format"
+                ]
+              },
+              {
+                "required": [
+                  "Custom format"
+                ]
+              }
+            ],
             "properties": {
               "Built-in format": {
                 "description": "Benchling's ID for a built-in format, without the 'builtinabfmt_' prefix. For example IgGmono for a monospecific IgG.",
+                "type": "string"
+              },
+              "Custom format": {
+                "description": "Name of a custom format in Protein_formats.",
                 "type": "string"
               },
               "Chains": {

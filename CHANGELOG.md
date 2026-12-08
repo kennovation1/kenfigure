@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.24.0] - 2026-12-07
+
+- Add `Protein_formats` for Benchling Biologics custom protein formats: each has a `Name`, the
+  `VERITAS` string that defines it, and the structure Benchling derived from it
+  (`Structure (do not hand-edit)`, copied from an export).
+- A Protein entity schema's `Protein format` now takes `Custom format` (the name of a
+  `Protein_formats` entry) as an alternative to `Built-in format`; exactly one is required. Any
+  number of schemas may share a format.
+
 ## [1.23.0] - 2026-12-07
 
 - Support Benchling Biologics:

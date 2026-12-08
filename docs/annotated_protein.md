@@ -10,14 +10,17 @@ toc: true
 
 This page extends the [Kenfigure documentation](./annotated.md) for tenants with Benchling
 Biologics. Read the Entity schemas and Fieldset Schemas sections there first; only the
-Biologics-specific keys are explained here. Available from schema version 1.23.0.
+Biologics-specific keys are explained here. Available from schema version 1.23.0; custom protein
+formats from 1.24.0.
 
 Biologics configuration has three layers, and Benchling needs them created in this order:
 
 1. **Protein component schemas**: AA Sequence or Custom Entity schemas, each with a
    `Protein component type`.
 2. **The Protein fieldset**: `Entity type: Protein`. Every Protein entity schema implements it.
-3. **Protein entity schemas**: `Entity type: Protein`, one per protein format.
+3. **Protein entity schemas**: `Entity type: Protein`, each registering one protein format.
+   A custom format (`Protein_formats`) is created with the first pass, before any schema that
+   uses it.
 
 ## Protein component schemas
 
@@ -129,7 +132,8 @@ Entity_schemas:
   Fieldsets:
   - Biologics Protein
   Protein format:
-    Built-in format: IgGmono  # Benchling's ID for a built-in format, without its "builtinabfmt_" prefix
+    Built-in format: IgGmono  # Benchling's ID for a built-in format, without its "builtinabfmt_" prefix.
+                              # For a custom format use "Custom format: <name>" instead (see below).
     Chains:  # One item per chain of the format
     - Label: Heavy
       Schema: Biologics AA Chain  # An AA Chain component schema. Use Fieldset instead of Schema
@@ -197,12 +201,67 @@ Entity_schemas:
 | `antibody_domain` | `Domain type`, `Specificity` (optional), `Schema` (or `Fieldset`) | Each domain |
 | `protein_targets` | none | The targets of all components |
 
+## Custom protein formats
+
+A format Benchling does not ship is defined once under `Protein_formats` and named by any number
+of Protein schemas with `Custom format`. Two schemas may share a format: for example an spFv and a
+VL-VH scFv are the same architecture but different concepts to scientists.
+
+File: Protein_formats/scFv-scFv.yaml
+
+```yaml
+Protein_formats:
+- Name: scFv-scFv  # Unique among the tenant's formats, built-in names included. Schemas use this name.
+  VERITAS: '[scFv]-scFv'  # Quote it: a leading "[" would otherwise make a YAML list
+  Structure (do not hand-edit):  # Copied from a Benchling export. Configuration Migration needs it.
+    structure_locked: true
+    domain_positions:
+    # ... several hundred lines: positions, chains, domains, variable pairs and the drawing
+```
+
+The VERITAS string defines the format. Benchling works out the chains and domains from it and
+keeps it as written, so `[scFv]-scFv` and `scFv-[scFv]` are different formats even though they
+describe the same architecture. Benchling checks the syntax when it creates the format; for the
+grammar, see the help in Benchling's Create format dialog. A format's structure cannot change
+once it exists.
+
+The Protein schema then names the format, and lists a chain and domain for each one Benchling
+derived from the VERITAS string. Domain specificities follow Benchling's labels, such as `a` and
+`b` for a repeated variable domain, or `A(Chain)` and `B(Chain)` for a repeated linker:
+
+```yaml
+  Protein format:
+    Custom format: scFv-scFv
+    Chains:
+    - Label: Chain
+      Schema: Biologics AA Chain
+    Domains:
+    - Domain type: VH
+      Specificity: a
+      Schema: Biologics AA Domain
+    - Domain type: L
+      Specificity: A(Chain)
+      Schema: Biologics AA Domain
+    # ... one item for each remaining domain
+```
+
+**Create a new format in Benchling, then export it.** Configuration Migration refuses a format
+that has only a name and a VERITAS string, so the YAML needs the structure Benchling derived, and
+only an export provides it. Export one schema that uses the format at the same time: it gives the
+Chains, Domains and computed fields to copy.
+
 ## Importing with Configuration Migration
 
 - **The fieldset must exist before the first Protein schema.** When the destination has no
   Protein fieldset yet, import twice: on the first pass skip the Protein schemas, so the
   component schemas and the fieldset are created; then import the same file again for the
   Protein schemas. Once the fieldset exists, one pass is enough.
+- **Create Protein schemas on a custom format in the Benchling UI.** Configuration Migration
+  creates custom formats, but not a Protein schema that uses one: it fails with "failed to
+  satisfy its fieldsets after update" and a duplicate prefix error. This applies to Benchling's
+  own exports between tenants too, not only to Kenfigure files. Import once without the new
+  schema so its format is created, create the schema in the UI (choose the fieldset first), then
+  import again, mapping Create to Update for that schema. After that, imports update it normally.
 - **Inherited fields must match the fieldset exactly**: in the fieldset's order and without
   tooltips (fieldset fields have none). Otherwise Configuration Migration refuses to create the
   Protein schema with "failed to satisfy its fieldsets". Benchling's UI may let you edit these

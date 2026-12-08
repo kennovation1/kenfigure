@@ -439,7 +439,8 @@ Omit `Schema` when the field is defined on the fieldset itself, which is the com
 Benchling Biologics adds protein component schemas (chains, domains, sub-elements, variable pairs,
 antigens), a Protein fieldset, and one Protein entity schema per protein format. Kenfigure
 describes them with `Entity type: Protein`, `Protein component type`, `Protein format`, the field
-Type `AA part`, and the `Protein structure` fieldset constraint. See
+Type `AA part`, the `Protein structure` fieldset constraint, and top-level `Protein_formats` for
+custom protein formats. See
 [Benchling Biologics (Protein)](./annotated_protein.md) for annotated examples.
 
 ### Entity schema validation rules
