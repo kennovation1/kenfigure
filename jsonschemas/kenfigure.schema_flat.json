@@ -2945,20 +2945,23 @@
           "type": "object",
           "required": [
             "Current",
-            "Default",
             "Description"
           ],
           "properties": {
             "Current": {
+              "description": "The flag's value in this tenant, as Benchling exported it.",
               "type": [
                 "string",
-                "boolean"
+                "boolean",
+                "number"
               ]
             },
             "Default": {
+              "description": "Optional. Benchling's default value for the flag. Omitted when the export has no Default column, which some exports leave out.",
               "type": [
                 "string",
-                "boolean"
+                "boolean",
+                "number"
               ]
             },
             "Description": {
@@ -2976,11 +2979,12 @@
               "type": "string"
             },
             "Planned": {
+              "description": "Optional. A value you want Benchling to set: a change request for Support or your TAM. Remove it once Current shows the change.",
               "type": [
                 "string",
-                "boolean"
-              ],
-              "nullable": true
+                "boolean",
+                "number"
+              ]
             }
           },
           "additionalProperties": false

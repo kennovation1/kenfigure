@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kenfigure.com/jsonschemas/latest/feature_flags.schema.json",
+  "title": "Feature flags",
+  "description": "Feature flags. Back-end settings that must be fetched and changed by Benchling.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+      "type": "object",
+      "required": ["Current", "Description"],
+      "properties": {
+        "Current": {
+          "description": "The flag's value in this tenant, as Benchling exported it.",
+          "type": ["string", "boolean", "number"]
+        },
+        "Default": {
+          "description": "Optional. Benchling's default value for the flag. Omitted when the export has no Default column, which some exports leave out.",
+          "type": ["string", "boolean", "number"]
+        },
+        "Description": {
+          "type": ["string", "boolean"]
+        },
+        "Visibility": {
+          "description": "Optional. Who can see this feature flag in Benchling (e.g. CUSTOMER, INTERNAL_ADMIN). Informational; recorded by an export, not something you set.",
+          "type": "string"
+        },
+        "Editability": {
+          "description": "Optional. Who can change this feature flag's value (e.g. INTERNAL_ADMIN, INTERNAL_ADMIN_WITH_APPROVAL). Informational; recorded by an export, not something you set.",
+          "type": "string"
+        },
+        "Planned": {
+          "description": "Optional. A value you want Benchling to set: a change request for Support or your TAM. Remove it once Current shows the change.",
+          "type": ["string", "boolean", "number"]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

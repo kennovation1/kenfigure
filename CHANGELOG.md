@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.24.1] - 2026-12-13
+
+- A feature flag's `Default` is now optional, since some Benchling exports leave out the Default
+  column.
+- Feature flag `Current`, `Default` and `Planned` values may also be numbers.
+
 ## [1.24.0] - 2026-12-07
 
 - Add `Protein_formats` for Benchling Biologics custom protein formats: each has a `Name`, the

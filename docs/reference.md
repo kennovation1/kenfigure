@@ -487,12 +487,12 @@
 - <a id="properties/Feature_flags"></a>**`Feature_flags`** *(object)*: Feature flags. Back-end settings that must be fetched and changed by Benchling. Can contain additional properties.
   - <a id="properties/Feature_flags/additionalProperties"></a>**Additional properties** *(object)*: Can contain additional properties.
     - <a id="properties/Feature_flags/additionalProperties/additionalProperties"></a>**Additional properties** *(object)*: Cannot contain additional properties.
-      - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Current"></a>**`Current`** *(string or boolean, required)*
-      - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Default"></a>**`Default`** *(string or boolean, required)*
+      - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Current"></a>**`Current`** *(string, boolean, or number, required)*: The flag's value in this tenant, as Benchling exported it.
+      - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Default"></a>**`Default`** *(string, boolean, or number)*: Optional. Benchling's default value for the flag. Omitted when the export has no Default column, which some exports leave out.
       - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Description"></a>**`Description`** *(string or boolean, required)*
       - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Visibility"></a>**`Visibility`** *(string)*: Optional. Who can see this feature flag in Benchling (e.g. CUSTOMER, INTERNAL_ADMIN). Informational; recorded by an export, not something you set.
       - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Editability"></a>**`Editability`** *(string)*: Optional. Who can change this feature flag's value (e.g. INTERNAL_ADMIN, INTERNAL_ADMIN_WITH_APPROVAL). Informational; recorded by an export, not something you set.
-      - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Planned"></a>**`Planned`** *(string or boolean)*
+      - <a id="properties/Feature_flags/additionalProperties/additionalProperties/properties/Planned"></a>**`Planned`** *(string, boolean, or number)*: Optional. A value you want Benchling to set: a change request for Support or your TAM. Remove it once Current shows the change.
 - <a id="properties/Template_collections"></a>**`Template_collections`** *(array)*: Template collections. Length must be at least 0.
   - <a id="properties/Template_collections/items"></a>**Items** *(object)*: Complete description of the template collection.
     - <a id="properties/Template_collections/items/properties/Name"></a>**`Name`** *(string, required)*: Template collection name. Must match pattern: `\S` ([Test](https://regexr.com/?expression=%5CS)).
