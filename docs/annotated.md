@@ -715,9 +715,12 @@ Plate_schemas:
 ```
 
 ## Feature Flags
-The initial version of the feature flags file is typically created using a custom tool
-(e.g., Kenfigure Tool). Once initialized, it may then be maintained in Git or periodically
-updated via a fresh export. The export includes all attributes including `Description`.
+The initial version of the feature flags file is typically created from Benchling's feature flag
+export using a tool (e.g., Kenfigure Tool, or
+[from your AI coding assistant](mcp_feature_flags.html)). Once initialized, it may then be
+maintained in Git and updated from each fresh export. The export includes all attributes
+including `Description`. You can add `Planned` to a flag to record a value you want Benchling to
+set.
 
 File: feature_flags.yaml
 ```yaml
@@ -743,6 +746,7 @@ Feature_flags:  # Top-level key for Feature Flags object
     MOLBIO_ENABLE_EXTERNAL_BLAST:
       Current: false  # Many feature flags are Booleans
       Default: false
+      Planned: true  # Optional: a value you've asked Benchling to set
       Description: If enabled, users can select a region of a sequence or oligo in
         Benchling and send that sequence to the NCBI BLAST public website. Disabling
         the flag hides this feature and prevents Benchling data from being sent to

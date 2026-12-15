@@ -33,8 +33,7 @@ source code/configuration. You can then directly import the state of your files
 to your Benchling tenant saving hundreds or thousands of clicks and ensuring complete
 accuracy (and consistency among tenants).
 
-**What it includes:** Both *Import from File* and *Import from Git*, plus
-[schema lint from your AI coding assistant](mcp_lint.html).
+**What it includes:** Both *Import from File* and *Import from Git*.
 
 ---
 
@@ -80,6 +79,19 @@ Git Kenfigure specification.
 - Optional Git-backed layout persistence
 - Prompt builder tool to create rich and targeted context for AI use or for SQL development
 - Benchling AI chat integration in the Prompt Builder
+
+---
+
+### Kenfigure MCP server
+
+**What it does:** Lets Claude Code and other MCP-capable AI coding assistants call Kenfigure's
+tools: schema lint on the files you're editing or on a branch in your Git repository, and
+feature flag exports turned into Kenfigure YAML and compared between environments.
+
+**Why you'd want it:** You find problems while you edit, not at import time, and your feature
+flags get the same Git history and review as the rest of your configuration.
+
+See the **[Kenfigure MCP server](mcp.html)** page for setup and the tools.
 
 ---
 

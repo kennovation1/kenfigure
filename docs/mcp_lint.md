@@ -4,16 +4,15 @@ layout: default
 toc: true
 ---
 
-[Kenfigure home](https://kenfigure.com)
+[Kenfigure home](https://kenfigure.com) · [Kenfigure MCP server](mcp.html)
 
 # Schema lint from your AI coding assistant
 
 *Included with [Kenfigure Pro™](kenfigure_pro.html) · Go2 Software LLC*
 
 If you keep your Benchling configuration as Kenfigure YAML in Git, you can check your edits
-against Kenfigure's schema lint rules without leaving your editor. Kenfigure provides a remote
-[MCP](https://modelcontextprotocol.io) server with two tools that MCP-capable coding assistants,
-such as Claude Code, can call:
+against Kenfigure's schema lint rules without leaving your editor. Two tools on the
+[Kenfigure MCP server](mcp.html) do the work:
 
 - `lint_kenfigure` lints the files you're working on, including edits you haven't committed.
 - `lint_kenfigure_git` checks a branch or pull request in your Kenfigure Git repository. This is
@@ -25,29 +24,11 @@ server lints the files and returns the findings.
 
 ## What you need
 
-- A Kenfigure Pro subscription that includes import for your Benchling tenant.
+- The [Kenfigure MCP server](mcp.html#what-you-need) connected to your assistant.
 - To lint branches: your Git repository set up in the Kenfigure Tool app's
 [Advanced Settings](kenfigure_tool_user_guide.html#advanced-settings), with a
 [Git Access Token](kenfigure_tool_user_guide.html#git-access-token) that can read it. If Import
 from Git works in the Kenfigure canvas, you're set.
-- A Kenfigure API token. During this early release we issue tokens by request: email
-info@go2.software with your Benchling tenant (for example `acme.benchling.com`) and the email
-address you sign in to Kenfigure with. Each token belongs to one person and one tenant and
-expires after 90 days.
-
-Treat the token like a password. Keep it in an environment variable or your secret store, not
-in your repository. If one is exposed, tell us and we'll revoke it.
-
-## Connect Claude Code
-
-```bash
-export KENFIGURE_TOKEN=kfp_...        # better: load it from your secret store
-claude mcp add --transport http kenfigure https://canvas.kenfigure.com/mcp \
-  --header "Authorization: Bearer $KENFIGURE_TOKEN"
-```
-
-Other MCP clients connect the same way: a Streamable HTTP server at
-`https://canvas.kenfigure.com/mcp`, with the token in an `Authorization: Bearer` header.
 
 ## Lint the files you're editing
 
@@ -110,6 +91,5 @@ can't be pointed anywhere else.
 
 - A command-line upload of a whole working tree, for your own machine and for pull-request
 checks in CI.
-- Self-service API tokens.
 
 Questions or feedback: info@go2.software.
