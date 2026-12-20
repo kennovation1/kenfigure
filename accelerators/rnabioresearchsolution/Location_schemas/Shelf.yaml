@@ -1,0 +1,5 @@
+Location_schemas:
+- Name: Shelf
+  Prefix: SHELF
+  System name: shelf
+  Icon: fridge

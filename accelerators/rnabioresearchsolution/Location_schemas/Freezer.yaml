@@ -1,0 +1,10 @@
+Location_schemas:
+- Name: Freezer
+  Prefix: FRZ
+  System name: freezer
+  Icon: fridge
+  Fields:
+  - Name: Temperature (C)
+    System name: temperature_c
+    Type: Dropdown
+    Definition: Cold Storage Temperature

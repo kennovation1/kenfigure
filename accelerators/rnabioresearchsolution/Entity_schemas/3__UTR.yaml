@@ -1,13 +1,12 @@
 Entity_schemas:
 - Name: 3' UTR
-  Description: Exported from Benchling
   Entity type: DNA Sequence
   Prefix: 3UTR
   System name: three_prime_utr
-  API ID: ts_SIDbpwin
   Containable type: None
   Name template: []
-  Constraint: []
+  Constraint:
+  - Bases (ignore case)
   Naming options:
   - DELETE_NAMES
   - IDS_FROM_NAMES

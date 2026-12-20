@@ -1,0 +1,9 @@
+Plate_schemas:
+- Name: 96 Well Plate
+  Prefix: 96WP
+  System name: _96_well_plate
+  Icon: plate
+  Type: Well plate
+  Height: 8
+  Width: 12
+  Container schema: Well

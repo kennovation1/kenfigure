@@ -1,0 +1,6 @@
+Templates:
+- Name: Plasmid Linearization (Non-WF)
+  Collection: Non-WF Templates (do not migrate if using WF templates)
+  Description: 'Step 1: Complete the Registration Table below to register newly created
+    Linearized Plasmid Prep. Each row of the Registration Table is a single prep -
+    modify the number of rows as needed.'

@@ -1,0 +1,9 @@
+Plate_schemas:
+- Name: 24 Well Plate
+  Prefix: 24WP
+  System name: _24_well_plate
+  Icon: plate
+  Type: Well plate
+  Height: 4
+  Width: 6
+  Container schema: Well

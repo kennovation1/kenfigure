@@ -1,8 +1,6 @@
 Dropdowns:
 - Name: Vendor
-  Description: Exported from Benchling
   Alphabetize: false
-  API ID: sfs_NzJh2gfU
   Options:
   - Thermo
   - Sartorius

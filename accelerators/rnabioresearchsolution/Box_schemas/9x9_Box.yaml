@@ -1,0 +1,7 @@
+Box_schemas:
+- Name: 9x9 Box
+  Prefix: 9x9B
+  System name: _9x9_box
+  Icon: box
+  Height: 9
+  Width: 9

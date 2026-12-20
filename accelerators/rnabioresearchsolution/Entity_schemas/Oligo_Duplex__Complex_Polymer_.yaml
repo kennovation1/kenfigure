@@ -1,10 +1,8 @@
 Entity_schemas:
 - Name: Oligo Duplex (Complex Polymer)
-  Description: Exported from Benchling
   Entity type: Custom Entity
   Prefix: OCD-CP
   System name: oligo_duplex_complex_polymer
-  API ID: ts_w59aKczU
   Containable type: None
   Name template: []
   Constraint: []
@@ -18,14 +16,14 @@ Entity_schemas:
   Icon: basic_folder_item
   Fields:
   - Name: Oligo (Forward)
-    Description: Exported from Benchling
     Multi-select: true
     System name: oligo_forward
     Type: Entity
     Definition: Oligo
-    Computed field:
-      Formula name: complex_polymer_component_link
-      Arguments:
+    Computed:
+      Formula: complex_polymer_component_link
+      Passthrough: true
+      dependencies:
       - name: complex_polymer_input
         property:
           type: COMPLEX_POLYMER_WITH_ENTITY_ASSOCIATIONS
@@ -46,14 +44,14 @@ Entity_schemas:
           type: LITERAL
         literalValue: FORWARD
   - Name: Oligo (Reverse)
-    Description: Exported from Benchling
     Multi-select: true
     System name: oligo_reverse
     Type: Entity
     Definition: Oligo
-    Computed field:
-      Formula name: complex_polymer_component_link
-      Arguments:
+    Computed:
+      Formula: complex_polymer_component_link
+      Passthrough: true
+      dependencies:
       - name: complex_polymer_input
         property:
           type: COMPLEX_POLYMER_WITH_ENTITY_ASSOCIATIONS
@@ -74,14 +72,14 @@ Entity_schemas:
           type: LITERAL
         literalValue: REVERSE
   - Name: Small Molecule
-    Description: Exported from Benchling
     Multi-select: true
     System name: small_molecule
     Type: Entity
     Definition: Small Molecule
-    Computed field:
-      Formula name: complex_polymer_component_link
-      Arguments:
+    Computed:
+      Formula: complex_polymer_component_link
+      Passthrough: true
+      dependencies:
       - name: complex_polymer_input
         property:
           type: COMPLEX_POLYMER_WITH_ENTITY_ASSOCIATIONS

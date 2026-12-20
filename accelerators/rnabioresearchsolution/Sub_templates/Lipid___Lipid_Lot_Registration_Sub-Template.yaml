@@ -1,0 +1,5 @@
+Sub_templates:
+- Name: Lipid / Lipid Lot Registration Sub-Template
+  Collection: LNP Templates
+  Description: If using new compounds,  register the compound(s) using the following
+    Registration Table. Press the blue "Submit" button on the table when complete.

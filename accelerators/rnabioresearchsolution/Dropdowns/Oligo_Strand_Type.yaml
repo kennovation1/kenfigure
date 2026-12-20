@@ -1,8 +1,6 @@
 Dropdowns:
 - Name: Oligo Strand Type
-  Description: Exported from Benchling
   Alphabetize: false
-  API ID: sfs_uva2Cqr4
   Options:
   - Sense
   - Antisense

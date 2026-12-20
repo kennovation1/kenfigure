@@ -1,0 +1,6 @@
+Templates:
+- Name: LNP Formuation  (Non-WF)
+  Collection: Non-WF Templates (do not migrate if using WF templates)
+  Description: If using new compounds and/or if new lipid lots are prepared, register
+    the compound(s) and/or lipid working stocks. Click Insert > Sub-template, and
+    select the "Lipid / Lipid Lot Registration" sub-template.

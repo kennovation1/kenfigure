@@ -1,10 +1,8 @@
 Entity_schemas:
 - Name: Protein or Antibody
-  Description: Exported from Benchling
   Entity type: Custom Entity
   Prefix: AB
   System name: protein_or_antibody
-  API ID: ts_3bnmY8qy
   Containable type: None
   Name template: []
   Constraint: []
@@ -18,10 +16,8 @@ Entity_schemas:
   Icon: basic_folder_item
   Fields:
   - Name: Target
-    Description: Exported from Benchling
     System name: target
     Type: Text
   - Name: Notes
-    Description: Exported from Benchling
     System name: notes
     Type: Text

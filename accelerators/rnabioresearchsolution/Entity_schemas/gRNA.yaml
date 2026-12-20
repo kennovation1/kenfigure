@@ -1,13 +1,12 @@
 Entity_schemas:
 - Name: gRNA
-  Description: Exported from Benchling
-  Entity type: Custom Entity
+  Entity type: RNA Oligo
   Prefix: gRNA
   System name: grna
-  API ID: ts_UyduBJEe
   Containable type: None
   Name template: []
-  Constraint: []
+  Constraint:
+  - Bases (ignore case)
   Naming options:
   - DELETE_NAMES
   - IDS_FROM_NAMES
@@ -18,7 +17,6 @@ Entity_schemas:
   Icon: oligo-v2
   Fields:
   - Name: Target Gene
-    Description: Exported from Benchling
     System name: target_gene
     Type: Entity
     Definition: Gene

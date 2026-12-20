@@ -1,10 +1,8 @@
 Entity_schemas:
 - Name: Mixture Prep
-  Description: Exported from Benchling
-  Entity type: Custom Entity
+  Entity type: Mixture
   Prefix: MP
   System name: mixture_prep
-  API ID: ts_SUmFbEqT
   Containable type: Entity
   Name template:
   - Type: Field
@@ -18,42 +16,36 @@ Entity_schemas:
   - REPLACE_NAMES_FROM_PARTS
   RegID chips: false
   RegID display: false
+  Allow recording measured values for ingredients: true
+  Ingredient component lot format: Both
   Access type: Registry-based
   Icon: mixture
   Fields:
   - Name: Mixture Recipe
-    Description: Exported from Benchling
     Required: true
     Parent link: true
     System name: mixture_recipe
     Type: Entity
     Definition: Mixture Recipe
   - Name: Concentration
-    Description: Exported from Benchling
     System name: concentration
     Type: Decimal
   - Name: Concentration Units
-    Description: Exported from Benchling
     System name: concentration_units
     Type: Dropdown
     Definition: Concentration Units
   - Name: Measured pH
-    Description: Exported from Benchling
     System name: measured_ph
     Type: Decimal
   - Name: Measured Osmolality (mOsm)
-    Description: Exported from Benchling
     System name: measured_osmolality_mosm
     Type: Decimal
   - Name: Measured Conductivity (mS/cm)
-    Description: Exported from Benchling
     System name: measured_conductivity_mscm
     Type: Decimal
   - Name: Date Prepared
-    Description: Exported from Benchling
     System name: date_prepared
     Type: Date
   - Name: Expiration Date
-    Description: Exported from Benchling
     System name: expiration_date
     Type: Date

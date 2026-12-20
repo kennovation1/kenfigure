@@ -1,0 +1,4 @@
+Templates:
+- Name: Analytical - DLS (Non-WF)
+  Collection: Non-WF Templates (do not migrate if using WF templates)
+  Description: 'Objective:'

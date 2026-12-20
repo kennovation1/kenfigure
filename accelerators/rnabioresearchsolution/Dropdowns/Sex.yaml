@@ -1,8 +1,6 @@
 Dropdowns:
 - Name: Sex
-  Description: Exported from Benchling
   Alphabetize: false
-  API ID: sfs_0UvznIRs
   Options:
   - Female
   - Male

@@ -1,0 +1,6 @@
+Templates:
+- Name: IVT Reaction (Non-WF)
+  Collection: Non-WF Templates (do not migrate if using WF templates)
+  Description: 'Step 1: Register the RNA Lot(s) in the registration table below. Each
+    row of the Registration Table is a single RNA Lot - modify the number of rows
+    as needed'

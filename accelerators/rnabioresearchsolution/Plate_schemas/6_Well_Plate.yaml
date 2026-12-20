@@ -1,0 +1,9 @@
+Plate_schemas:
+- Name: 6 Well Plate
+  Prefix: 6WP
+  System name: _6_well_plate
+  Icon: plate
+  Type: Well plate
+  Height: 2
+  Width: 3
+  Container schema: Well

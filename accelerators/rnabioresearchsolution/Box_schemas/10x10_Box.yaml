@@ -1,0 +1,7 @@
+Box_schemas:
+- Name: 10x10 Box
+  Prefix: 10x10B
+  System name: _10x10_box
+  Icon: box
+  Height: 10
+  Width: 10

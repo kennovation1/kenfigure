@@ -1,0 +1,5 @@
+Location_schemas:
+- Name: Lab Room
+  Prefix: ROOM
+  System name: lab_room
+  Icon: fridge
