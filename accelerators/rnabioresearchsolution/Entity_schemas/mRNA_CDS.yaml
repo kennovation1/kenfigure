@@ -18,4 +18,5 @@ Entity_schemas:
   - Name: Protein or Antigen AA
     Description: Exported from Benchling
     System name: protein_or_antigen_aa
-    Type: ft_translation_link
+    Type: Translation
+    Definition: Protein / Antigen AA

@@ -19,6 +19,7 @@ Entity_schemas:
     Description: Exported from Benchling
     System name: mrna_sequence_design
     Type: Transcription
+    Definition: mRNA Sequence
   - Name: Parent Plasmid
     Description: Exported from Benchling
     Parent link: true

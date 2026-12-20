@@ -18,7 +18,8 @@ Entity_schemas:
   - Name: AA Sequence
     Description: Exported from Benchling
     System name: aa_sequence
-    Type: ft_translation_link
+    Type: Translation
+    Definition: Protein / Antigen AA
   - Name: gRNA
     Description: Exported from Benchling
     Multi-select: true
