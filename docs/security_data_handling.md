@@ -8,7 +8,7 @@ toc: true
 
 # Kenfigure Security & Data Handling Overview
 
-_Go2 Software LLC, 365 Boston Post Road, Suite 132, Sudbury, MA 01776, USA · [security@go2.software](mailto:security@go2.software). Kenfigure is a product of Go2 Software LLC. Last updated: June 2026._
+_Go2 Software LLC, 365 Boston Post Road, Suite 132, Sudbury, MA 01776, USA · [security@go2.software](mailto:security@go2.software). Kenfigure is a product of Go2 Software LLC. Last updated: December 2026._
 
 ---
 
@@ -31,6 +31,17 @@ Access to Go2 Software production systems is restricted to authorized Go2 Softwa
 ## Authentication
 
 Kenfigure Diagram users have individual accounts. Password complexity is enforced; users set their password on first login via a secure link, and subsequent resets are performed via a link sent to the user's registered email. Passwords are stored only as one-way hashes. The Kenfigure Tool (Canvas app) uses Benchling's own authentication — Go2 does not handle or store those credentials.
+
+## AI assistant connections (MCP)
+
+The [Kenfigure MCP server](mcp.html) lets an AI assistant that you choose, such as Benchling AI or Claude Code, call Kenfigure's tools.
+
+- **Signing in.** Each user signs in with their own Kenfigure account and approves the connection, using OAuth 2.1 with PKCE. A connection works in one tenant, and only while the user has access to it.
+- **Tokens.** Access tokens last one hour. A connection ends after 90 days without use, and after 365 days in any case. Changing the account's password ends its connections. We store tokens only as one-way hashes.
+- **What the tools receive.** The files and text the assistant sends and, for Git checks, the files in the repository your administrator configured. They are processed to produce the result and are not kept afterward.
+- **What we record.** For each use: the user, tenant, tool, time, duration, size, and counts such as the number of files and findings. We do not record the files themselves. If a request fails, the error message we record can include a file or branch name, or the line that caused the error. System logs, kept for a short time, can also include the repository address and branch.
+- **No changes.** The tools do not change anything in Benchling or in your Git repository.
+- **No AI on our side.** The tools run ordinary code. Your assistant receives the results, and its provider's terms apply to them.
 
 ## Encryption
 

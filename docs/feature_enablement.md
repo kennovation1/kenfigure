@@ -84,7 +84,7 @@ Git Kenfigure specification.
 
 ### Kenfigure MCP server
 
-**What it does:** Lets Claude Code and other MCP-capable AI coding assistants call Kenfigure's
+**What it does:** Lets Benchling AI, Claude Code and other MCP-capable AI assistants call Kenfigure's
 tools: schema lint on the files you're editing or on a branch in your Git repository, and
 feature flag exports turned into Kenfigure YAML and compared between environments.
 

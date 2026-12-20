@@ -74,9 +74,9 @@ The **Prompt Builder** assembles rich, targeted context from selected schema ele
 
 ### Kenfigure MCP server
 
-Kenfigure's tools, from your AI coding assistant.
+Kenfigure's tools, from your AI assistant.
 
-Claude Code and other MCP-capable assistants can call Kenfigure directly. They can check the Kenfigure YAML you're editing against the same lint rules before you commit it, and run the full import check on a branch or pull request in your Git repository. They can also turn a Benchling feature flag export into YAML you keep in Git, and compare the feature flags of two environments.
+Benchling AI, Claude Code and other MCP-capable assistants can call Kenfigure directly. They can check the Kenfigure YAML you're editing against the same lint rules before you commit it, and run the full import check on a branch or pull request in your Git repository. They can also turn a Benchling feature flag export into YAML you keep in Git, and compare the feature flags of two environments.
 
 → [Kenfigure MCP server](mcp.html)
 

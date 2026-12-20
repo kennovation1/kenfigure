@@ -7,7 +7,7 @@ layout: default
 
 # Kenfigure Privacy Policy
 
-_Effective June 2026. Go2 Software LLC, 365 Boston Post Road, Suite 132, Sudbury, MA 01776, USA, [privacy@go2.software](mailto:privacy@go2.software). Kenfigure is a product of Go2 Software LLC._
+_Effective December 2026. Go2 Software LLC, 365 Boston Post Road, Suite 132, Sudbury, MA 01776, USA, [privacy@go2.software](mailto:privacy@go2.software). Kenfigure is a product of Go2 Software LLC._
 
 ---
 
@@ -21,6 +21,7 @@ This policy explains how Go2 Software LLC ("Go2," "we") handles personal informa
 - **Free-tier email:** when you use the free Export tool, we receive the email address associated with your use of it.
 - **Configuration data** you export, import, or diagram. This is configuration schema (the structure of a Benchling deployment), not scientific, research, clinical, or patient data.
 - **Dropdown Tool participants:** where you enable the Dropdown Tool, we process the business email addresses you configure as approvers, watchers, and administrators, together with the Benchling user identity of the person making each request, in order to route approvals and send the resulting notifications.
+- **AI assistant connections (MCP):** where you connect an AI assistant to the Kenfigure MCP server, we process the files and text it sends to our tools and, for Git checks, the files we read from your configured repository. We use them to produce the result and do not keep the files afterward. We store a record of each connection: your account, the tenant, the application's name and return address, and when it was made.
 - **Usage and log data:** standard technical information such as access times, IP address, and basic diagnostics.
 - **Website cookies:** essential cookies for the site to function; any non-essential cookies are used only with your consent.
 
@@ -43,13 +44,15 @@ In both cases the content sent is Benchling configuration, not scientific, resea
 
 An optional feature provides an interface into Benchling's AI chat capabilities.
 
+The Kenfigure MCP server does not use AI itself. The AI assistant you connect to it is your own choice, and what it does with the results is governed by your agreement with its provider.
+
 ## 6. International transfers
 
 The Service is hosted in the United States. If you access it from outside the United States, your information will be transferred to and processed in the US. For personal data subject to EU/UK data-protection law, we rely on appropriate safeguards (such as Standard Contractual Clauses) as described in the [Data Processing Addendum](data_processing_addendum.html).
 
 ## 7. Data retention
 
-We keep personal information for as long as needed to provide the Service and for a reasonable period afterward to meet legal, tax, and accounting requirements. Configuration data copies held by the Service are transient and are removed when a subscription ends.
+We keep personal information for as long as needed to provide the Service and for a reasonable period afterward to meet legal, tax, and accounting requirements. Configuration data copies held by the Service are transient and are removed when a subscription ends. A connection to the Kenfigure MCP server lasts up to 365 days, and its record is deleted some time after it ends, normally about 90 days.
 
 ## 8. Security
 

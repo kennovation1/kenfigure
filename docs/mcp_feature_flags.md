@@ -21,7 +21,7 @@ Kenfigure documentation), in Git next to the rest of your configuration. You and
 have a fuller picture of your tenant:
 
 - **Differences are easy to see, over time and across tenants.** Git history shows every change
-  to a flag in an environment, and comparing Prod with Preview is one request, not two
+  to a flag in an environment, and comparing Prod with Test is one request, not two
   spreadsheets side by side.
 - **AI agents can take them into account.** When an agent helps you design a schema or plan a
   feature change, the flags tell it how your tenant actually behaves.
@@ -30,15 +30,14 @@ Two tools on the [Kenfigure MCP server](mcp.html) do the work:
 
 - `update_feature_flags` turns an export into your feature flags file, or updates the one you
   have.
-- `diff_feature_flags` compares two environments, such as Prod and Preview.
+- `diff_feature_flags` compares two environments, such as Prod and Test (or Preview).
 
 Neither tool changes anything in Benchling. A flag you can't change yourself still goes through
 Benchling Support.
 
 ## What you need
 
-The [Kenfigure MCP server](mcp.html#what-you-need) connected to your assistant, with a token that
-includes the feature flag tools.
+The [Kenfigure MCP server](mcp.html#what-you-need) connected to your assistant.
 
 ## Update from an export
 
@@ -46,7 +45,7 @@ Save the export Benchling sent you (`.xlsx` or `.csv`) where your assistant can 
 For example:
 
 - "Update `prod/Feature_flags.yaml` from the feature flag export in my Downloads folder."
-- "Create a Kenfigure feature flags file for Preview from this export."
+- "Create a Kenfigure feature flags file for Test from this export."
 
 Your assistant sends the export, and your current file if there is one. It gets back the new
 file, writes it in place of the old one, and shows you what changed:
@@ -77,7 +76,7 @@ export:
 
 Ask with the two files. For example:
 
-- "Compare the feature flags in `prod/` and `preview/` with Kenfigure."
+- "Compare the feature flags in `prod/` and `test/` with Kenfigure."
 - "Which feature flags differ between our Test and Prod tenants?"
 
 Your assistant gets back each difference: flags whose value differs, and flags that are in only
